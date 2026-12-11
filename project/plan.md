@@ -1,10 +1,10 @@
 # Plan
 
-**Current capability:** L1. Resources: `local`, `gh-owner`. `agent-cli` is available locally, but running it headless for experiments hasn't been approved yet. Resource tags and how to obtain them: [knowledge/levels.md](knowledge/levels.md).
+**Current capability:** L1. Resources: `local`, `gh-owner`. `agent-cli` runs headless for experiments within the recorded budget ([2026-12-11-agent-run-budget](decisions/2026-12-11-agent-run-budget.md)): USD 4.20 of USD 20 spent. Resource tags and how to obtain them: [knowledge/levels.md](knowledge/levels.md).
 
 ## Live experiments
 
-Designed, each with its own directory. Status, prior, levels and results are in each `experiment.yaml`. Order of work: E002 (the private repository also holds raw feedback), E001, E003; then E035 (pilot benchmark, within the USD 20 budget), E028 (field baseline, consent recorded) and E021.
+Designed, each with its own directory. Status, prior, levels and results are in each `experiment.yaml`. Order of work: E002, E001 and E003 ran at L0 and were independently reviewed; the E035 pilot concluded inconclusive. Next: an improvement cycle on the feedback, then E036 (the benchmark revised, judging that cycle's kernel change), E028 (field baseline, consent recorded) and E021.
 
 | ID | Experiment | Question |
 |---|---|---|
@@ -23,6 +23,7 @@ Not designed yet. IDs are reserved so that patterns can refer to them. An experi
 
 | ID | Experiment | Question |
 |---|---|---|
+| E036 | Measured improvement cycle | After fixing the E035 benchmark's ceiling, graders and criteria, does one triage cycle's kernel change improve outcomes on the same tasks, holdouts included, without new losses? The first test of whether the improvement loop produces real improvement. |
 | E004 | PR-class classifier | Can a path-based classifier enforce "one class per change" against adversarial paths (symlinks, renames, submodules)? At L2, as a CI gate. |
 | E008 | Polyglot layout builds | Do native toolchains (Foundry, Gradle, Daml, npm) build across concept-first directory layouts? |
 | E012 | Rulesets by plan and visibility | Which ruleset features does a personal account get on public vs private repos? |

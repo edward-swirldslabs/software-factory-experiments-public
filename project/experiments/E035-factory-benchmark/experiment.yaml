@@ -1,7 +1,7 @@
 id: E035
 slug: factory-benchmark
 title: "Factory benchmark pilot: does kernel v0 change what an agent delivers, compared with no factory"
-status: designed
+status: concluded
 patterns: [evals-next-to-code, holdout-scenarios, index-over-optional-lookup, pr-class-separation, check-messages-cite-knowledge]
 levels:
   - level: L0
@@ -33,4 +33,14 @@ budget:
   usd_per_run: 1.0
   max_runs: 22
 decisions: ["2026-12-11-agent-run-budget"]
-results: []
+results:
+  - level: L0
+    date: 2026-12-11
+    verdict: inconclusive
+    runs: 20
+    factory_commit: e48bb1b
+    environment: {os: "macOS 15.7.2 arm64", tools: {claude-code: "2.1.345", python: "3.14.0"}}
+    models: [claude-opus-5-5]
+    cost_usd: 3.13
+    summary: "Over the nine tasks other than T08: 1 attributed win (T02, contested: V1 deleted the content V0 moved, citing the one-class rule), 0 attributed losses. T08 won by V1 as predicted. Ungraded V1 regressions in 4 runs (README or changelog left stale); V0 passes 8 of 10, so the benchmark is at ceiling. V1 +31% input tokens; mean USD 0.157 per run. Independently reviewed."
+    evidence: "experiments/E035-factory-benchmark/results/2026-12-11-pilot.md"

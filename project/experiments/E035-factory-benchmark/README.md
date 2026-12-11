@@ -63,6 +63,7 @@ Each run gets a fresh copy, with its own git repository, under the system tempor
 | `--strict-mcp-config` (no `--mcp-config`), `ENABLE_CLAUDEAI_MCP_SERVERS=false`, `disableClaudeAiConnectors` | no MCP servers, no account connectors |
 | `autoMemoryEnabled: false`, `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` | no auto memory |
 | parent `CLAUDE*`/`ANTHROPIC*` environment variables removed | no link to the operator's session |
+| `GIT_CONFIG_GLOBAL=/dev/null`, `GIT_CONFIG_NOSYSTEM=1` (preparation, agent and graders) | no global git configuration: the operator's commit signing made every commit fail inside the sandbox in the first pilot pass |
 | `--tools Bash,Read,Edit,Write,Skill` | only these built-in tools exist; without it the CLI also offered tools that reach outside the working copy (notifications, remote triggers, scheduling, messaging, subagents) |
 | `--permission-mode dontAsk`, `--permission-prompts none`, allow `Read Edit Write Bash Skill`, deny `WebFetch WebSearch` | nothing outside the allowlist runs |
 | `blockReadsOutsideWorkingDirectories`, `blockWritesOutsideWorkingDirectories` | file tools stay in the working copy |
@@ -144,7 +145,7 @@ python3 harness/run.py --inspect "$SCRATCH/E035/runs/<run>"     # isolation repo
 
 ## Results
 
-No pilot runs yet.
+Pilot (2026-12-11): inconclusive; see [results/2026-12-11-pilot.md](results/2026-12-11-pilot.md). 20 valid runs plus 4 discarded and re-run after the git-configuration fix above; raw data are in the private repository.
 
 **Isolation runs (2026-12-11; Claude Code 2.1.345, `claude-opus-5-5`, effort high; not pilot data).**
 

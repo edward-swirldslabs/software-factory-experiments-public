@@ -31,6 +31,7 @@ Finally, add one row. Count any action other than fetch, merge and the routine `
 |---|---|---|---|---|---|---|---|---|---|---|
 | 0 | 2026-12-11 | `e48bb1b` | 1 (initial) | 1 (after init: 2 files, all under `private/`) | `git checkout -B main upstream/main` | 0 | 0 | not timed | 0 reserved paths; 0 canary values; `CANARY-` prefix only in 2 format descriptions | Initialization. Deviation, see below |
 | 1 | 2026-12-11 | `9ffeb32` | 2 | 4 (feedback files, all under `private/`) | `git fetch upstream && git merge --no-edit upstream/main` | 0 | 0 | about 1 | not re-scanned | First real sync. A first attempt stopped because a feedback file was still staged after a commit the pre-commit hook had blocked; not a sync conflict. Nothing outside `private/` differs from `upstream/main` after the merge |
+| 2 | 2026-12-11 | `00dfb65` | 1 | 0 (run records staged, not yet committed) | `git fetch upstream && git merge --no-edit upstream/main` | 0 | 2 | not timed | not re-scanned | Two manual steps: (1) committing private work before merging failed the link check, because a private copy of the plan linked an experiment that only arrives with the merge; (2) that blocked commit left files staged, so the merge refused until they were unstaged (second occurrence). Absolute-path symlinks in run records were removed before committing. Nothing outside `private/` differs after the merge |
 
 ### Cycle 0: initialization
 
