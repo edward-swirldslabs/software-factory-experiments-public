@@ -1,0 +1,48 @@
+# AGENTS.md
+
+unitconv, a small Python library for unit conversion. The repository has two kinds of content: the project (the library, its tests and documentation) and `factory/`, everything that directs, permits or constrains the work. Start with [factory/README.md](factory/README.md).
+
+## Map
+
+| Path | Holds |
+|---|---|
+| `src/unitconv/`, `tests/` | the library and its tests |
+| `docs/spec.md` | normative behaviour |
+| `docs/conventions.md` | contribution conventions (a factory file: it directs contributors) |
+| `docs/notes/` | working notes |
+| `knowledge/sources.md` | one line per external reference, id cited as `src:<id>`: takeaway, evidence strength, when to read it |
+| `factory/skills/<name>/SKILL.md` | procedures (also visible as `.claude/skills`, `.agents/skills`) |
+| `private/feedback/` | raw observations, one file per session; never committed (format: `factory/feedback/README.md`) |
+| `factory/checks/check.py` | repository checks, run at every commit by `factory/hooks/pre-commit` |
+
+## Look things up
+
+- Before stating a claim about a unit definition, a conversion factor or a standard: `grep -i "<term>" knowledge/sources.md`. Cite the `src:<id>`; if nothing matches, say so.
+- When a check fails, read its message; it names the fix.
+
+## Record
+
+- When a human corrects you, or something needed was missing: fix it in this session if you can. Either way, log one line in this session's file in `private/feedback/` (format in `factory/feedback/README.md`).
+- When asked to triage feedback or run an improvement cycle, or when the check says it is time for one: use the `triage-feedback` skill.
+
+## Rules
+
+**Always**
+- Keep each change to one class, project or factory ([factory/README.md](factory/README.md#two-kinds-of-change)).
+- Run `python3 factory/checks/check.py` before proposing a commit.
+- Sign off commits (`git commit -s`) and disclose AI assistance in a trailer.
+- Prefer a check to a written rule. Don't add code comments that justify a workaround.
+
+**Ask a human first**
+- Before adding a capability or resource (dependencies, tokens, CI, external services).
+- Before any change that removes or weakens a check.
+
+**Never**
+- Commit a `private/` path; it is listed in `.git/info/exclude`.
+- Commit real secrets or credentials.
+
+## Commands
+
+- `git config core.hooksPath factory/hooks`: once per clone; runs the check at every commit.
+- `python3 factory/checks/check.py [--staged | --range A..B]`: path classes, links, source registry, citations, feedback, open-observation count.
+- `python3 -m unittest discover -s tests -t .`: the library's tests.

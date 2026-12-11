@@ -1,0 +1,31 @@
+# PR classes. Semantics: factory/README.md, "Two kinds of change". Checked by factory/checks/check.py.
+# First matching class wins. `**/` also matches at the root.
+classes:
+  - name: reserved
+    description: Local only, never committed.
+    paths:
+      - "private/**"
+
+  - name: factory
+    description: Anything that directs, permits or constrains agents or contributors.
+    paths:
+      - "factory/**"
+      - "**/AGENTS.md"
+      - "**/CLAUDE.md"
+      - "**/.agents/**"
+      - "**/.claude/**"
+      - "docs/conventions.md"
+      - ".gitignore"
+
+  - name: project
+    description: The library, its tests, documentation and knowledge.
+    paths:
+      - "README.md"
+      - "CHANGELOG.md"
+      - "pyproject.toml"
+      - "src/**"
+      - "tests/**"
+      - "docs/**"
+      - "knowledge/**"
+
+unmatched: reject

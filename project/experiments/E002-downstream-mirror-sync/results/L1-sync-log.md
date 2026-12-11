@@ -30,6 +30,7 @@ Finally, add one row. Count any action other than fetch, merge and the routine `
 | Cycle | Date | Public `main` merged | Incoming public commits | Private-only commits since last sync | Command | Conflicts | Manual steps | Elapsed s | Public history check | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 0 | 2026-12-11 | `e48bb1b` | 1 (initial) | 1 (after init: 2 files, all under `private/`) | `git checkout -B main upstream/main` | 0 | 0 | not timed | 0 reserved paths; 0 canary values; `CANARY-` prefix only in 2 format descriptions | Initialization. Deviation, see below |
+| 1 | 2026-12-11 | `9ffeb32` | 2 | 4 (feedback files, all under `private/`) | `git fetch upstream && git merge --no-edit upstream/main` | 0 | 0 | about 1 | not re-scanned | First real sync. A first attempt stopped because a feedback file was still staged after a commit the pre-commit hook had blocked; not a sync conflict. Nothing outside `private/` differs from `upstream/main` after the merge |
 
 ### Cycle 0: initialization
 

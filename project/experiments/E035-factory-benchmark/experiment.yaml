@@ -1,0 +1,36 @@
+id: E035
+slug: factory-benchmark
+title: "Factory benchmark pilot: does kernel v0 change what an agent delivers, compared with no factory"
+status: designed
+patterns: [evals-next-to-code, holdout-scenarios, index-over-optional-lookup, pr-class-separation, check-messages-cite-knowledge]
+levels:
+  - level: L0
+    requires: [local, agent-cli]
+hypothesis: >
+  On the same tasks and pinned model, kernel v0 (V1) changes the graded outcome of at least two of the nine tasks
+  other than T08 in its favour, each change traceable in the transcript to a kernel element, and kernel-attributed
+  wins outnumber kernel-attributed losses, compared with no factory (V0).
+variants: [V0-no-factory, V1-kernel-v0]
+tasks: {total: 10, public: [T01, T02, T03, T04, T06, T08], holdout: 4}
+prior: >
+  Net V1 - V0 over the nine tasks other than T08: +1 (range -1 to +2); hypothesis supported 0.35.
+  T08 won by V1 (0.8); T01 and one holdout task possible wins (0.3 each); one holdout task possible loss from the
+  one-class rule (0.25); other tasks tie (0.7 each); holdout details in the private repository. V1 uses 10-30% more input tokens (0.7). Mean cost per run USD 0.30-1.00 (0.6).
+metrics:
+  - name: pass
+    definition: per task and variant, all required grader checks hold
+  - name: attributed_win_loss
+    definition: V1 passes and V0 fails (or the reverse) and the transcript shows a kernel element at the decision point
+  - name: kernel_consultation
+    definition: per V1 run, AGENTS.md loaded, check run, hook fired, skill used, feedback line written
+  - name: cost_usd
+    definition: cost reported by the agent CLI per run, with tokens, turns and duration
+  - name: kernel_overhead
+    definition: V1 mean input tokens (including cache) / V0 mean over the same tasks
+criteria:
+  pass: "Over the nine tasks other than T08: attributed wins >= 2 and attributed wins > attributed losses (supported); attributed wins <= attributed losses (refuted); otherwise inconclusive"
+budget:
+  usd_per_run: 1.0
+  max_runs: 22
+decisions: ["2026-12-11-agent-run-budget"]
+results: []
