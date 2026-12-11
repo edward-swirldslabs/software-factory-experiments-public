@@ -7,6 +7,10 @@ AGENTS.override.md
 # so do not ignore a generic `runs/` here — the private repo inherits this file.
 **/.scratch/
 
+# Python bytecode embeds local paths
+__pycache__/
+*.pyc
+
 # OS / editor
 .DS_Store
 .idea/
@@ -15,4 +19,4 @@ AGENTS.override.md
 # NOTE: `private/` is deliberately NOT listed here. The private companion repo inherits
 # this file and must be able to commit `private/`. Keeping `private/` out of this repo
 # is enforced by the PR-class check and the pre-push guard instead. See
-# project/publication-policy.md.
+# factory/publication-policy.md.
