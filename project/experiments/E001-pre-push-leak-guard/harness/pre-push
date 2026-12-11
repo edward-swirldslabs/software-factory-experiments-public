@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""E001 pre-push leak guard.
+
+Config (git config, local):
+  leakguard.publicurl   (multi) URLs of public remotes; matched raw and after insteadOf rewriting
+  leakguard.pattern     canary regex (default CANARY-E001-[0-9a-f]{16})
+  leakguard.reserved    reserved root (default private)
+  leakguard.gitleaks    gitleaks binary (default: gitleaks on PATH); "off" disables the gitleaks layer
+  leakguard.decodedepth gitleaks --max-decode-depth (default 5)
+
+Exit 0 allows the push. Exit 1 blocks it. Output lines start with LEAKGUARD.
+Findings name the detector, object and path, never the matched text.
+"""
+import json
+import os
+import posixpath
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ZERO = "0" * 40
+
+
+def git(*args, input=None, check=True):
+    r = subprocess.run(["git", *args], input=input, capture_output=True)
+    if check and r.returncode != 0:
+        raise RuntimeError(f"git {' '.join(args)}: {r.stderr.decode(errors='replace').strip()}")
+    return r.stdout
+
+
+def cfg(key, default=None, all=False):
+    r = subprocess.run(["git", "config", "--get-all" if all else "--get", key], capture_output=True, text=True)
+    if r.returncode != 0:
+        return [] if all else default
+    return r.stdout.split("\n")[:-1] if all else r.stdout.strip()
+
+
+def is_public(name, url):
+    targets = set()
+    for u in cfg("leakguard.publicurl", all=True):
+        targets.add(u)
+        r = subprocess.run(["git", "ls-remote", "--get-url", u], capture_output=True, text=True)
+        if r.returncode == 0 and r.stdout.strip():
+            targets.add(r.stdout.strip())
+    return url in targets or name in targets
+
+
+def obj_type(sha):
+    return git("cat-file", "-t", sha).decode().strip()
+
+
+class Guard:
+    def __init__(self, remote):
+        self.remote = remote
+        self.pattern = re.compile(cfg("leakguard.pattern", r"CANARY-E001-[0-9a-f]{16}").encode())
+        self.reserved = cfg("leakguard.reserved", "private").strip("/")
+        self.findings = []
+        self.seen_blobs = set()
+        self.seen_commits = set()
+        self.ranges = []
+
+    def find(self, detector, where):
+        self.findings.append(f"{detector}: {where}")
+
+    def reserved_path(self, path):
+        return path == self.reserved or path.startswith(self.reserved + "/")
+
+    def scan_blob(self, sha, where):
+        if sha in self.seen_blobs:
+            return
+        self.seen_blobs.add(sha)
+        if self.pattern.search(git("cat-file", "blob", sha)):
+            self.find("canary-content", where)
+
+    def scan_tree(self, tree, where):
+        out = git("ls-tree", "-r", "-z", "--full-tree", tree)
+        for entry in out.split(b"\0"):
+            if not entry:
+                continue
+            meta, path = entry.split(b"\t", 1)
+            mode, typ, sha = meta.decode().split()
+            path = path.decode(errors="surrogateescape")
+            loc = f"{where}:{path}"
+            if self.reserved_path(path):
+                self.find("reserved-path", loc)
+            if mode == "160000":
+                self.find("gitlink", loc)
+            elif mode == "120000":
+                target = git("cat-file", "blob", sha).decode(errors="surrogateescape")
+                if not target.startswith("/"):
+                    resolved = posixpath.normpath(posixpath.join(posixpath.dirname(path), target))
+                    if self.reserved_path(resolved):
+                        self.find("symlink-reserved", loc)
+            elif typ == "blob":
+                self.scan_blob(sha, loc)
+
+    def scan_commit(self, sha):
+        if sha in self.seen_commits:
+            return
+        self.seen_commits.add(sha)
+        raw = git("cat-file", "commit", sha)
+        msg = raw.split(b"\n\n", 1)[1] if b"\n\n" in raw else b""
+        if self.pattern.search(msg):
+            self.find("canary-message", f"commit {sha[:12]}")
+        self.scan_tree(sha, f"commit {sha[:12]}")
+
+    def exclusions(self, remote_sha):
+        ex = ["--not"]
+        if re.fullmatch(r"[A-Za-z0-9._-]+", self.remote) and cfg(f"remote.{self.remote}.url"):
+            ex.append(f"--remotes={self.remote}")
+        if remote_sha != ZERO and subprocess.run(["git", "cat-file", "-e", remote_sha], capture_output=True).returncode == 0:
+            ex.append(remote_sha)
+        return ex
+
+    def scan_ref(self, local_ref, local_sha, remote_ref, remote_sha):
+        obj = local_sha
+        while True:
+            t = obj_type(obj)
+            if t != "tag":
+                break
+            raw = git("cat-file", "tag", obj)
+            if self.pattern.search(raw.split(b"\n\n", 1)[1] if b"\n\n" in raw else b""):
+                self.find("canary-tag-message", f"tag object {obj[:12]} ({remote_ref})")
+            obj = re.search(rb"^object ([0-9a-f]+)", raw, re.M).group(1).decode()
+        if t == "blob":
+            self.scan_blob(obj, f"{remote_ref} -> blob {obj[:12]}")
+            return
+        if t == "tree":
+            self.scan_tree(obj, f"{remote_ref} -> tree {obj[:12]}")
+            return
+        ex = self.exclusions(remote_sha)
+        commits = git("rev-list", obj, *ex).decode().split()
+        for c in commits:
+            self.scan_commit(c)
+        if commits:
+            self.ranges.append((obj, ex))
+
+    def gitleaks(self):
+        binary = cfg("leakguard.gitleaks", "gitleaks")
+        if binary == "off" or not self.ranges:
+            return
+        if not shutil.which(binary):
+            raise RuntimeError(f"gitleaks not found ({binary})")
+        conf = os.path.join(os.path.dirname(os.path.realpath(__file__)), "gitleaks.toml")
+        conf = cfg("leakguard.gitleaksconfig", conf)
+        depth = cfg("leakguard.decodedepth", "5")
+        for tip, ex in self.ranges:
+            with tempfile.TemporaryDirectory() as d:
+                report = os.path.join(d, "r.json")
+                r = subprocess.run([binary, "git", "--no-banner", "--log-level", "error", "--redact",
+                                    "--config", conf, "--max-decode-depth", depth,
+                                    "--report-format", "json", "--report-path", report,
+                                    "--log-opts", " ".join([tip, *ex]), "."], capture_output=True, text=True)
+                if r.returncode not in (0, 1):
+                    raise RuntimeError(f"gitleaks exit {r.returncode}: {r.stderr.strip()}")
+                if r.returncode == 1:
+                    for f in json.load(open(report)):
+                        dec = "decoded" if "decoded" in json.dumps(f.get("Tags", [])) else "plain"
+                        self.find(f"gitleaks-{f.get('RuleID')}-{dec}", f"commit {f.get('Commit', '')[:12]}:{f.get('File')}")
+
+
+def main():
+    remote, url = sys.argv[1], sys.argv[2]
+    lines = [l.split() for l in sys.stdin.read().splitlines() if l.strip()]
+    if not is_public(remote, url):
+        return 0
+    g = Guard(remote)
+    for local_ref, local_sha, remote_ref, remote_sha in lines:
+        if local_sha == ZERO:
+            continue
+        g.scan_ref(local_ref, local_sha, remote_ref, remote_sha)
+    g.gitleaks()
+    if g.findings:
+        print(f"LEAKGUARD BLOCK: push to public remote {url} refused; {len(g.findings)} finding(s):", file=sys.stderr)
+        for f in sorted(set(g.findings)):
+            print(f"LEAKGUARD FINDING {f}", file=sys.stderr)
+        return 1
+    print(f"LEAKGUARD PASS: {len(g.seen_commits)} commit(s), {len(g.seen_blobs)} blob(s) scanned", file=sys.stderr)
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as e:
+        print(f"LEAKGUARD ERROR: {e}; push refused (fail closed)", file=sys.stderr)
+        sys.exit(1)

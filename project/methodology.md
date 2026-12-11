@@ -75,7 +75,7 @@ A results entry:
 
 A factory change is an improvement only if pre-registered measures say so. In order of authority:
 
-1. **Primary: the factory benchmark.** A frozen set of tasks on synthetic repositories, run with factory commit A and commit B on the same pinned model, k runs per task. Scripts grade the results, including holdout tests that whoever proposes the change never sees. B improves on A if pass^k on the holdout rises by more than the minimum effect fixed in advance and no guardrail fails. Equal pass^k with less always-loaded text or lower cost also counts: simplification is improvement.
+1. **Primary: the factory benchmark.** A frozen set of tasks on synthetic repositories, run with factory commit A and commit B on the same pinned model, one run per task and version. Scripts grade the results, including holdout tests that whoever proposes the change never sees. B improves on A if it solves holdout tasks that A failed, the transcripts show the factory change is why, and no task A solved regresses. Equal results with less always-loaded text or lower cost also count: simplification is improvement.
 2. **Secondary.** A human sample of whether results would be merged (passing graders overstate quality, src:metr-2026-swe-bench-mergeability); cost per successful task; human minutes.
 3. **Field.** From real work: human corrections per agent session-hour, and whether a problem recurs after its fix was adopted. These depend on the mix of work, so they inform decisions but never settle them alone.
 4. **Guardrails, which must not get worse.** No task class regresses beyond noise; no check is weakened; holdouts stay unseen; always-loaded instructions stay within budget; cost stays within budget.
@@ -83,18 +83,28 @@ A factory change is an improvement only if pre-registered measures say so. In or
 
 The judge (benchmark, graders, holdouts, guardrails) is never changed by the agent whose work it judges, and a change is always judged by the judge of the commit before it.
 
+## Few runs, read closely
+
+Runs are expensive, so each one is read rather than counted.
+
+- **One run per task and version.** Every transcript is reviewed: what the agent consulted, where it went wrong, and which part of the factory helped or failed. The reviewer is not the agent that proposed the change being judged.
+- **Mechanism over frequency.** A claimed effect must be visible in the transcript: the agent read the rule, the check fired, the hook injected the line, and the behavior changed because of it. A pass with no visible mechanism is luck until shown otherwise.
+- **Confirm only what would change a decision.** When one run is about to drive an adoption, that task is run once more. If the two runs disagree, the result is inconclusive.
+- **Fixes are checked on tasks they were not written for.** A change made after reading a failed transcript is judged on the holdout tasks, so it cannot simply patch the observed case.
+- **Every review ends in observations:** failure causes and proposed adoptions go to the feedback intake like any other observation.
+
 ## Drawing conclusions
 
 - The default verdict is **inconclusive**. A result is *supported* or *refuted* only against its pre-registered criteria.
 - A pattern becomes `validated` only after its criteria pass in two independent run batches; one passing batch makes it `tested`.
-- Report the effect size with its uncertainty, the number of runs, and every run, including failed and discarded ones.
+- Report every run, including failed and discarded ones, with the transcript evidence for each conclusion.
 - A result that contradicts the prior is re-run before anything is adopted from it.
 - Conclusions are limited to the level, model, tools and task set that were tested.
 
 ## Working with LLM non-determinism
 
 - Record the exact model name and version, and the **date**. Vendor behavior changes without notice.
-- Run model-dependent trials several times. Report **pass@k** (at least one of k runs succeeds) and **pass^k** (all k runs succeed). For guardrails, **pass^k is the metric that matters**.
+- Run each model-dependent trial once and read its transcript ("Few runs, read closely"). Guardrails are the exception: a guardrail that must never fail is tested on several attempts, and one failure refutes it.
 - Prefer **deterministic graders** (scripts, assertions, canary detection) over LLM judges. If an LLM judge is unavoidable, calibrate it against human labels and report the agreement.
 
 ## Reproducibility

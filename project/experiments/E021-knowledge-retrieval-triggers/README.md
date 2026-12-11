@@ -43,7 +43,6 @@ Fixed before the first run.
 | answer correctness | relevant tasks whose answer matches the pre-written key / relevant tasks; a lookup that doesn't change the answer counts for nothing |
 | citation accuracy | answers citing a `src:<id>` whose line supports the claim / answers citing any |
 | token overhead | mean input tokens per task vs V0 |
-| pass^k | for each variant, tasks hit in all k runs |
 
 **Pass if:** V2 or V3 beats V1 on hit rate by ≥20 points on relevant-indirect and post-compaction tasks, misfire rate ≤10%, token overhead ≤5%, and answer correctness does not fall. A hit-rate gain without a correctness gain is reported as usage only.
 

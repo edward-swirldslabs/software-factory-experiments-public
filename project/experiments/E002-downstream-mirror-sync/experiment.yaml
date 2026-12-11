@@ -1,9 +1,11 @@
 id: E002
 slug: downstream-mirror-sync
 title: "A private downstream mirror with a reserved root syncs without conflicts or leaks"
-status: designed
+status: running
 patterns: [reserved-private-root, downstream-mirror, continuous-sync]
 levels:
+  - level: L0
+    requires: [local]
   - level: L1
     requires: [gh-owner]
 hypothesis: >
@@ -24,4 +26,19 @@ budget:
   usd_per_run: 0
   max_runs: 10
 decisions: ["2026-12-10-project-foundations"]
-results: []
+results:
+  - level: L0
+    date: 2026-12-11
+    verdict: inconclusive
+    runs: 1
+    factory_commit: e48bb1b
+    environment: {os: "macOS 15.7.2 (Darwin 24.6.0, arm64)", git: "2.50.1 (Apple Git-155)", tools: {python: "3.14.0"}}
+    cost_usd: 0.00
+    summary: >
+      One batch of 12 synthetic sync cycles (seed 1) on local fixtures seeded with the public tree: conflicts_per_sync 0 in all
+      12 cycles, manual_steps_per_sync 0, public_contamination 0 (positive control on the private bare found 38/38 canaries).
+      Negative control: 5/5 same-region in-place edits conflicted; 2 edits that public changed elsewhere in the file or only
+      renamed merged silently, as did 1 edit to an untouched file. "negative control conflicts" is met or not depending on
+      its reading, which needs a human decision, so the verdict stays inconclusive. Probe: a public .gitignore rule silently
+      excluded a new private/ file from the next commit. One 3-cycle development run was discarded.
+    evidence: "experiments/E002-downstream-mirror-sync/results/2026-12-11-L0.md"

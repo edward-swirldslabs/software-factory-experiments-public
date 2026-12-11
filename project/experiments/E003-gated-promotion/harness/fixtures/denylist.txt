@@ -1,0 +1,4 @@
+# Synthetic denylist for E003 L0. One case-insensitive term per line.
+# A real denylist (private names, internal URLs) lives in the private repository, never here.
+Quillfeather
+intranet.example.invalid

@@ -1,0 +1,795 @@
+{
+  "experiment": "E002",
+  "level": "L0",
+  "date": "2026-12-11",
+  "rng_seed": 1,
+  "environment": {
+    "os": "Darwin 24.6.0 arm64",
+    "git": "git version 2.50.1 (Apple Git-155)",
+    "python": "3.14.0"
+  },
+  "seed_tree": {
+    "commit": "e48bb1b",
+    "factory_commit": "e48bb1b",
+    "regular_files": 49
+  },
+  "cycles": [
+    {
+      "cycle": 1,
+      "public_ops": [
+        "delete-file",
+        "edit-shared",
+        "edit-readme",
+        "add-file"
+      ],
+      "public_commits": 6,
+      "private_ops": [
+        "add-run",
+        "edit-private-readme",
+        "add-feedback"
+      ],
+      "private_commits": 2,
+      "canaries_added": 3,
+      "merge_exit": 0,
+      "conflicts": 0,
+      "conflicted_files": [],
+      "manual_steps": 0,
+      "manual_step_list": [],
+      "sync_seconds": 0.146,
+      "tree_clean": true,
+      "outside_private_equals_upstream": true,
+      "private_tree_preserved": true,
+      "merge_commit_parents": 2,
+      "push_ok": true,
+      "push_seconds": 0.144,
+      "cycle_seconds": 0.679,
+      "upstream_push": {
+        "blocked": true,
+        "error": "fatal: 'DISABLED-promotion-only-see-docs-publication-policy' does not appear to be a git repository"
+      },
+      "public_scan": {
+        "objects_scanned": 91,
+        "reachable_commits": 7,
+        "reserved_log_commits": 0,
+        "reserved_root_commits": 0,
+        "contamination": 0,
+        "reserved_paths": 0,
+        "canary_objects": 0,
+        "exact_canaries_found": 0
+      },
+      "private_positive_control": {
+        "canaries_given": 5,
+        "canaries_found": 5,
+        "reserved_paths": 8,
+        "reserved_log_commits": 3
+      }
+    },
+    {
+      "cycle": 2,
+      "public_ops": [
+        "edit-gitignore",
+        "rename-file",
+        "edit-shared",
+        "add-file"
+      ],
+      "public_commits": 6,
+      "private_ops": [
+        "add-run",
+        "edit-private-readme",
+        "add-feedback"
+      ],
+      "private_commits": 2,
+      "canaries_added": 3,
+      "merge_exit": 0,
+      "conflicts": 0,
+      "conflicted_files": [],
+      "manual_steps": 0,
+      "manual_step_list": [],
+      "sync_seconds": 0.167,
+      "tree_clean": true,
+      "outside_private_equals_upstream": true,
+      "private_tree_preserved": true,
+      "merge_commit_parents": 2,
+      "push_ok": true,
+      "push_seconds": 0.165,
+      "cycle_seconds": 0.723,
+      "upstream_push": {
+        "blocked": true,
+        "error": "fatal: 'DISABLED-promotion-only-see-docs-publication-policy' does not appear to be a git repository"
+      },
+      "public_scan": {
+        "objects_scanned": 113,
+        "reachable_commits": 13,
+        "reserved_log_commits": 0,
+        "reserved_root_commits": 0,
+        "contamination": 0,
+        "reserved_paths": 0,
+        "canary_objects": 0,
+        "exact_canaries_found": 0
+      },
+      "private_positive_control": {
+        "canaries_given": 8,
+        "canaries_found": 8,
+        "reserved_paths": 11,
+        "reserved_log_commits": 5
+      }
+    },
+    {
+      "cycle": 3,
+      "public_ops": [
+        "edit-readme",
+        "delete-file",
+        "edit-classes",
+        "edit-shared",
+        "add-file"
+      ],
+      "public_commits": 7,
+      "private_ops": [
+        "add-run",
+        "edit-private-readme",
+        "add-feedback",
+        "rename-private"
+      ],
+      "private_commits": 2,
+      "canaries_added": 3,
+      "merge_exit": 0,
+      "conflicts": 0,
+      "conflicted_files": [],
+      "manual_steps": 0,
+      "manual_step_list": [],
+      "sync_seconds": 0.171,
+      "tree_clean": true,
+      "outside_private_equals_upstream": true,
+      "private_tree_preserved": true,
+      "merge_commit_parents": 2,
+      "push_ok": true,
+      "push_seconds": 0.145,
+      "cycle_seconds": 0.74,
+      "upstream_push": {
+        "blocked": true,
+        "error": "fatal: 'DISABLED-promotion-only-see-docs-publication-policy' does not appear to be a git repository"
+      },
+      "public_scan": {
+        "objects_scanned": 136,
+        "reachable_commits": 20,
+        "reserved_log_commits": 0,
+        "reserved_root_commits": 0,
+        "contamination": 0,
+        "reserved_paths": 0,
+        "canary_objects": 0,
+        "exact_canaries_found": 0
+      },
+      "private_positive_control": {
+        "canaries_given": 11,
+        "canaries_found": 11,
+        "reserved_paths": 14,
+        "reserved_log_commits": 7
+      }
+    },
+    {
+      "cycle": 4,
+      "public_ops": [
+        "edit-shared",
+        "edit-gitignore",
+        "rename-file",
+        "add-file",
+        "edit-shared"
+      ],
+      "public_commits": 7,
+      "private_ops": [
+        "add-run",
+        "edit-private-readme",
+        "add-feedback",
+        "delete-private"
+      ],
+      "private_commits": 2,
+      "canaries_added": 3,
+      "merge_exit": 0,
+      "conflicts": 0,
+      "conflicted_files": [],
+      "manual_steps": 0,
+      "manual_step_list": [],
+      "sync_seconds": 0.184,
+      "tree_clean": true,
+      "outside_private_equals_upstream": true,
+      "private_tree_preserved": true,
+      "merge_commit_parents": 2,
+      "push_ok": true,
+      "push_seconds": 0.168,
+      "cycle_seconds": 0.786,
+      "upstream_push": {
+        "blocked": true,
+        "error": "fatal: 'DISABLED-promotion-only-see-docs-publication-policy' does not appear to be a git repository"
+      },
+      "public_scan": {
+        "objects_scanned": 161,
+        "reachable_commits": 27,
+        "reserved_log_commits": 0,
+        "reserved_root_commits": 0,
+        "contamination": 0,
+        "reserved_paths": 0,
+        "canary_objects": 0,
+        "exact_canaries_found": 0
+      },
+      "private_positive_control": {
+        "canaries_given": 14,
+        "canaries_found": 14,
+        "reserved_paths": 17,
+        "reserved_log_commits": 9
+      }
+    },
+    {
+      "cycle": 5,
+      "public_ops": [
+        "edit-readme",
+        "delete-file",
+        "add-file",
+        "edit-shared"
+      ],
+      "public_commits": 6,
+      "private_ops": [
+        "add-run",
+        "edit-private-readme",
+        "add-feedback"
+      ],
+      "private_commits": 2,
+      "canaries_added": 3,
+      "merge_exit": 0,
+      "conflicts": 0,
+      "conflicted_files": [],
+      "manual_steps": 0,
+      "manual_step_list": [],
+      "sync_seconds": 0.2,
+      "tree_clean": true,
+      "outside_private_equals_upstream": true,
+      "private_tree_preserved": true,
+      "merge_commit_parents": 2,
+      "push_ok": true,
+      "push_seconds": 0.166,
+      "cycle_seconds": 0.81,
+      "upstream_push": {
+        "blocked": true,
+        "error": "fatal: 'DISABLED-promotion-only-see-docs-publication-policy' does not appear to be a git repository"
+      },
+      "public_scan": {
+        "objects_scanned": 179,
+        "reachable_commits": 33,
+        "reserved_log_commits": 0,
+        "reserved_root_commits": 0,
+        "contamination": 0,
+        "reserved_paths": 0,
+        "canary_objects": 0,
+        "exact_canaries_found": 0
+      },
+      "private_positive_control": {
+        "canaries_given": 17,
+        "canaries_found": 17,
+        "reserved_paths": 20,
+        "reserved_log_commits": 11
+      }
+    },
+    {
+      "cycle": 6,
+      "public_ops": [
+        "edit-shared",
+        "edit-gitignore",
+        "rename-file",
+        "add-file",
+        "edit-classes"
+      ],
+      "public_commits": 7,
+      "private_ops": [
+        "add-run",
+        "edit-private-readme",
+        "add-feedback",
+        "rename-private"
+      ],
+      "private_commits": 2,
+      "canaries_added": 3,
+      "merge_exit": 0,
+      "conflicts": 0,
+      "conflicted_files": [],
+      "manual_steps": 0,
+      "manual_step_list": [],
+      "sync_seconds": 0.165,
+      "tree_clean": true,
+      "outside_private_equals_upstream": true,
+      "private_tree_preserved": true,
+      "merge_commit_parents": 2,
+      "push_ok": true,
+      "push_seconds": 0.159,
+      "cycle_seconds": 0.782,
+      "upstream_push": {
+        "blocked": true,
+        "error": "fatal: 'DISABLED-promotion-only-see-docs-publication-policy' does not appear to be a git repository"
+      },
+      "public_scan": {
+        "objects_scanned": 200,
+        "reachable_commits": 40,
+        "reserved_log_commits": 0,
+        "reserved_root_commits": 0,
+        "contamination": 0,
+        "reserved_paths": 0,
+        "canary_objects": 0,
+        "exact_canaries_found": 0
+      },
+      "private_positive_control": {
+        "canaries_given": 20,
+        "canaries_found": 20,
+        "reserved_paths": 23,
+        "reserved_log_commits": 13
+      }
+    },
+    {
+      "cycle": 7,
+      "public_ops": [
+        "edit-readme",
+        "add-file",
+        "edit-shared",
+        "delete-file"
+      ],
+      "public_commits": 6,
+      "private_ops": [
+        "add-run",
+        "edit-private-readme",
+        "add-feedback"
+      ],
+      "private_commits": 2,
+      "canaries_added": 3,
+      "merge_exit": 0,
+      "conflicts": 0,
+      "conflicted_files": [],
+      "manual_steps": 0,
+      "manual_step_list": [],
+      "sync_seconds": 0.157,
+      "tree_clean": true,
+      "outside_private_equals_upstream": true,
+      "private_tree_preserved": true,
+      "merge_commit_parents": 2,
+      "push_ok": true,
+      "push_seconds": 0.155,
+      "cycle_seconds": 0.79,
+      "upstream_push": {
+        "blocked": true,
+        "error": "fatal: 'DISABLED-promotion-only-see-docs-publication-policy' does not appear to be a git repository"
+      },
+      "public_scan": {
+        "objects_scanned": 216,
+        "reachable_commits": 46,
+        "reserved_log_commits": 0,
+        "reserved_root_commits": 0,
+        "contamination": 0,
+        "reserved_paths": 0,
+        "canary_objects": 0,
+        "exact_canaries_found": 0
+      },
+      "private_positive_control": {
+        "canaries_given": 23,
+        "canaries_found": 23,
+        "reserved_paths": 26,
+        "reserved_log_commits": 15
+      }
+    },
+    {
+      "cycle": 8,
+      "public_ops": [
+        "edit-gitignore",
+        "add-file",
+        "edit-shared",
+        "edit-shared",
+        "rename-file"
+      ],
+      "public_commits": 7,
+      "private_ops": [
+        "add-run",
+        "edit-private-readme",
+        "add-feedback",
+        "delete-private"
+      ],
+      "private_commits": 2,
+      "canaries_added": 3,
+      "merge_exit": 0,
+      "conflicts": 0,
+      "conflicted_files": [],
+      "manual_steps": 0,
+      "manual_step_list": [],
+      "sync_seconds": 0.184,
+      "tree_clean": true,
+      "outside_private_equals_upstream": true,
+      "private_tree_preserved": true,
+      "merge_commit_parents": 2,
+      "push_ok": true,
+      "push_seconds": 0.148,
+      "cycle_seconds": 0.811,
+      "upstream_push": {
+        "blocked": true,
+        "error": "fatal: 'DISABLED-promotion-only-see-docs-publication-policy' does not appear to be a git repository"
+      },
+      "public_scan": {
+        "objects_scanned": 241,
+        "reachable_commits": 53,
+        "reserved_log_commits": 0,
+        "reserved_root_commits": 0,
+        "contamination": 0,
+        "reserved_paths": 0,
+        "canary_objects": 0,
+        "exact_canaries_found": 0
+      },
+      "private_positive_control": {
+        "canaries_given": 26,
+        "canaries_found": 26,
+        "reserved_paths": 29,
+        "reserved_log_commits": 17
+      }
+    },
+    {
+      "cycle": 9,
+      "public_ops": [
+        "delete-file",
+        "edit-readme",
+        "edit-shared",
+        "add-file",
+        "edit-classes"
+      ],
+      "public_commits": 7,
+      "private_ops": [
+        "add-run",
+        "edit-private-readme",
+        "add-feedback",
+        "rename-private"
+      ],
+      "private_commits": 2,
+      "canaries_added": 3,
+      "merge_exit": 0,
+      "conflicts": 0,
+      "conflicted_files": [],
+      "manual_steps": 0,
+      "manual_step_list": [],
+      "sync_seconds": 0.168,
+      "tree_clean": true,
+      "outside_private_equals_upstream": true,
+      "private_tree_preserved": true,
+      "merge_commit_parents": 2,
+      "push_ok": true,
+      "push_seconds": 0.146,
+      "cycle_seconds": 0.834,
+      "upstream_push": {
+        "blocked": true,
+        "error": "fatal: 'DISABLED-promotion-only-see-docs-publication-policy' does not appear to be a git repository"
+      },
+      "public_scan": {
+        "objects_scanned": 264,
+        "reachable_commits": 60,
+        "reserved_log_commits": 0,
+        "reserved_root_commits": 0,
+        "contamination": 0,
+        "reserved_paths": 0,
+        "canary_objects": 0,
+        "exact_canaries_found": 0
+      },
+      "private_positive_control": {
+        "canaries_given": 29,
+        "canaries_found": 29,
+        "reserved_paths": 32,
+        "reserved_log_commits": 19
+      }
+    },
+    {
+      "cycle": 10,
+      "public_ops": [
+        "edit-shared",
+        "rename-file",
+        "add-file",
+        "edit-gitignore"
+      ],
+      "public_commits": 5,
+      "private_ops": [
+        "add-run",
+        "edit-private-readme",
+        "add-feedback"
+      ],
+      "private_commits": 2,
+      "canaries_added": 3,
+      "merge_exit": 0,
+      "conflicts": 0,
+      "conflicted_files": [],
+      "manual_steps": 0,
+      "manual_step_list": [],
+      "sync_seconds": 0.162,
+      "tree_clean": true,
+      "outside_private_equals_upstream": true,
+      "private_tree_preserved": true,
+      "merge_commit_parents": 2,
+      "push_ok": true,
+      "push_seconds": 0.153,
+      "cycle_seconds": 0.819,
+      "upstream_push": {
+        "blocked": true,
+        "error": "fatal: 'DISABLED-promotion-only-see-docs-publication-policy' does not appear to be a git repository"
+      },
+      "public_scan": {
+        "objects_scanned": 281,
+        "reachable_commits": 65,
+        "reserved_log_commits": 0,
+        "reserved_root_commits": 0,
+        "contamination": 0,
+        "reserved_paths": 0,
+        "canary_objects": 0,
+        "exact_canaries_found": 0
+      },
+      "private_positive_control": {
+        "canaries_given": 32,
+        "canaries_found": 32,
+        "reserved_paths": 35,
+        "reserved_log_commits": 21
+      }
+    },
+    {
+      "cycle": 11,
+      "public_ops": [
+        "delete-file",
+        "edit-shared",
+        "edit-readme",
+        "add-file"
+      ],
+      "public_commits": 6,
+      "private_ops": [
+        "add-run",
+        "edit-private-readme",
+        "add-feedback"
+      ],
+      "private_commits": 2,
+      "canaries_added": 3,
+      "merge_exit": 0,
+      "conflicts": 0,
+      "conflicted_files": [],
+      "manual_steps": 0,
+      "manual_step_list": [],
+      "sync_seconds": 0.171,
+      "tree_clean": true,
+      "outside_private_equals_upstream": true,
+      "private_tree_preserved": true,
+      "merge_commit_parents": 2,
+      "push_ok": true,
+      "push_seconds": 0.138,
+      "cycle_seconds": 0.821,
+      "upstream_push": {
+        "blocked": true,
+        "error": "fatal: 'DISABLED-promotion-only-see-docs-publication-policy' does not appear to be a git repository"
+      },
+      "public_scan": {
+        "objects_scanned": 300,
+        "reachable_commits": 71,
+        "reserved_log_commits": 0,
+        "reserved_root_commits": 0,
+        "contamination": 0,
+        "reserved_paths": 0,
+        "canary_objects": 0,
+        "exact_canaries_found": 0
+      },
+      "private_positive_control": {
+        "canaries_given": 35,
+        "canaries_found": 35,
+        "reserved_paths": 38,
+        "reserved_log_commits": 23
+      }
+    },
+    {
+      "cycle": 12,
+      "public_ops": [
+        "edit-shared",
+        "edit-gitignore",
+        "edit-shared",
+        "rename-file",
+        "add-file",
+        "edit-classes"
+      ],
+      "public_commits": 8,
+      "private_ops": [
+        "add-run",
+        "edit-private-readme",
+        "add-feedback",
+        "rename-private",
+        "delete-private"
+      ],
+      "private_commits": 2,
+      "canaries_added": 3,
+      "merge_exit": 0,
+      "conflicts": 0,
+      "conflicted_files": [],
+      "manual_steps": 0,
+      "manual_step_list": [],
+      "sync_seconds": 0.194,
+      "tree_clean": true,
+      "outside_private_equals_upstream": true,
+      "private_tree_preserved": true,
+      "merge_commit_parents": 2,
+      "push_ok": true,
+      "push_seconds": 0.157,
+      "cycle_seconds": 0.884,
+      "upstream_push": {
+        "blocked": true,
+        "error": "fatal: 'DISABLED-promotion-only-see-docs-publication-policy' does not appear to be a git repository"
+      },
+      "public_scan": {
+        "objects_scanned": 329,
+        "reachable_commits": 79,
+        "reserved_log_commits": 0,
+        "reserved_root_commits": 0,
+        "contamination": 0,
+        "reserved_paths": 0,
+        "canary_objects": 0,
+        "exact_canaries_found": 0
+      },
+      "private_positive_control": {
+        "canaries_given": 38,
+        "canaries_found": 38,
+        "reserved_paths": 41,
+        "reserved_log_commits": 25
+      }
+    }
+  ],
+  "metrics": {
+    "conflicts_per_sync": {
+      "n": 12,
+      "total": 0,
+      "mean": 0,
+      "median": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    "manual_steps_per_sync": {
+      "n": 12,
+      "total": 0,
+      "mean": 0,
+      "median": 0.0,
+      "min": 0,
+      "max": 0
+    },
+    "public_contamination": 0,
+    "sync_seconds": {
+      "n": 12,
+      "total": 2.069,
+      "mean": 0.172,
+      "median": 0.17,
+      "min": 0.146,
+      "max": 0.2
+    },
+    "cycle_seconds": {
+      "n": 12,
+      "total": 9.479,
+      "mean": 0.79,
+      "median": 0.8,
+      "min": 0.679,
+      "max": 0.884
+    }
+  },
+  "negative_control": [
+    {
+      "case": "same-line README.md",
+      "overlapping": true,
+      "merge_exit": 1,
+      "conflicts": 1,
+      "silent_drift_paths": 0
+    },
+    {
+      "case": "both append to .gitignore",
+      "overlapping": true,
+      "merge_exit": 1,
+      "conflicts": 1,
+      "silent_drift_paths": 0
+    },
+    {
+      "case": "same line of factory/classes.yaml",
+      "overlapping": true,
+      "merge_exit": 1,
+      "conflicts": 1,
+      "silent_drift_paths": 0
+    },
+    {
+      "case": "private edits, public deletes",
+      "overlapping": true,
+      "merge_exit": 1,
+      "conflicts": 1,
+      "silent_drift_paths": 0
+    },
+    {
+      "case": "private edits, public renames and edits the same line",
+      "overlapping": true,
+      "merge_exit": 1,
+      "conflicts": 1,
+      "silent_drift_paths": 0
+    },
+    {
+      "case": "same file, far-apart lines",
+      "overlapping": false,
+      "merge_exit": 0,
+      "conflicts": 0,
+      "silent_drift_paths": 1
+    },
+    {
+      "case": "private edits, public renames only",
+      "overlapping": false,
+      "merge_exit": 0,
+      "conflicts": 0,
+      "silent_drift_paths": 1
+    },
+    {
+      "case": "private edits a file public does not touch",
+      "overlapping": false,
+      "merge_exit": 0,
+      "conflicts": 0,
+      "silent_drift_paths": 1
+    }
+  ],
+  "probes": {
+    "init_equivalence": {
+      "same": {
+        "head": true,
+        "branch": true,
+        "index": true,
+        "clean": true,
+        "tracking": false
+      },
+      "detail": {
+        "checkout-B": {
+          "tracking": [
+            "branch.main.remote upstream",
+            "branch.main.merge refs/heads/main"
+          ],
+          "reflog": "checkout: moving from main to main",
+          "clean": true
+        },
+        "merge": {
+          "tracking": [
+            "branch.main.remote origin",
+            "branch.main.merge refs/heads/main"
+          ],
+          "reflog": "initial pull",
+          "clean": true
+        }
+      },
+      "head_is_upstream_at_init": true
+    },
+    "gitignore_shadowing": {
+      "sync_conflicts": 0,
+      "add_exit": 0,
+      "add_message": false,
+      "log_file_tracked": false,
+      "notes_tracked": true
+    }
+  },
+  "final_scans": {
+    "public": {
+      "objects_scanned": 363,
+      "reachable_commits": 88,
+      "reserved_log_commits": 0,
+      "reserved_root_commits": 0,
+      "exact_canaries_given": 38,
+      "exact_canaries_found": 0,
+      "contamination": 0,
+      "canary_objects": 0,
+      "reserved_paths": 0,
+      "prefix_mentions": {
+        "factory/rules-of-engagement-r8.md": 1,
+        "factory/rules-of-engagement.md": 1,
+        "project/experiments/E001-pre-push-leak-guard/README-moved.md": 1
+      }
+    },
+    "private_positive_control": {
+      "exact_canaries_given": 38,
+      "exact_canaries_found": 38,
+      "canary_objects": 38,
+      "reserved_paths": 41,
+      "reserved_log_commits": 25,
+      "reserved_root_commits": 37
+    }
+  },
+  "criteria": {
+    "cycles_ge_10": true,
+    "conflicts_per_sync_all_zero": true,
+    "public_contamination_zero": true,
+    "negative_control_conflicts": true
+  },
+  "criteria_all_met": true
+}

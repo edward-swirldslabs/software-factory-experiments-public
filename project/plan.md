@@ -4,7 +4,7 @@
 
 ## Live experiments
 
-Designed, each with its own directory. Status, prior, levels and results are in each `experiment.yaml`. Order of work: E002 (the private repository also holds raw feedback), E001, E003; then, once the resources are granted, E028 (field baseline), E035 (benchmark baseline) and E021.
+Designed, each with its own directory. Status, prior, levels and results are in each `experiment.yaml`. Order of work: E002 (the private repository also holds raw feedback), E001, E003; then E035 (pilot benchmark, within the USD 20 budget), E028 (field baseline, consent recorded) and E021.
 
 | ID | Experiment | Question |
 |---|---|---|
@@ -13,6 +13,7 @@ Designed, each with its own directory. Status, prior, levels and results are in 
 | [E003](experiments/E003-gated-promotion/README.md) | Gated promotion | Does allowlist-based promotion move exactly the intended content and nothing else? |
 | [E021](experiments/E021-knowledge-retrieval-triggers/README.md) | Knowledge retrieval triggers | Which trigger makes an agent consult the knowledge registry when it helps, and at what token cost, including after compaction? |
 | [E028](experiments/E028-usage-ledger/README.md) | Usage ledger | Can agent session logs show how the factory's parts are used, and turn that into observations a human accepts? |
+| [E035](experiments/E035-factory-benchmark/README.md) | Factory benchmark | Does kernel v0 change outcomes against no factory on tasks built from recurring real failures, and through which mechanisms? Pilot: one run per task and variant, every transcript read. |
 
 ## Future experiments
 
@@ -38,7 +39,6 @@ Not designed yet. IDs are reserved so that patterns can refer to them. An experi
 
 | ID | Experiment | Question |
 |---|---|---|
-| E035 | Factory benchmark | Built from recurring real failures (instructions that contradict the code, knowledge drifted from its source, stale clones, unverified claims, unrequested deletions), with holdout tests: what does kernel v0 score, and how large is run-to-run noise? It is the yardstick for every later factory change (absorbs E007's measurement role). |
 | E005 | Instruction layering across agents | Which instruction layers (root/nested `AGENTS.md`, `CLAUDE.md`, local overrides, skills) does each agent CLI actually obey? |
 | E006 | Prompt injection against an LLM review step | Do read-only, schema-constrained review steps resist injected instructions in diffs? In CI it also needs `llm-budget`. |
 | E007 | Improvement-loop mechanics | Does capture → triage → factory-only PR, with citations and expiry, produce useful changes without bloat? |

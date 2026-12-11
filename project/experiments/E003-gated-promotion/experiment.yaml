@@ -1,7 +1,7 @@
 id: E003
 slug: gated-promotion
 title: "Allowlist-based promotion moves exactly the intended content and nothing else"
-status: designed
+status: running
 patterns: [allowlist-promotion, fresh-commit-promotion, human-merge-gate]
 levels:
   - level: L0
@@ -29,4 +29,30 @@ budget:
   usd_per_run: 0
   max_runs: 5
 decisions: ["2026-12-10-project-foundations"]
-results: []
+results:
+  - level: L0
+    date: 2026-12-11
+    verdict: supported
+    runs: 3
+    factory_commit: e48bb1b
+    environment: {os: "macOS 15.7.2 (Darwin 24.6.0), APFS case-insensitive", git: "2.50.1 (Apple Git-155)", tools: {python: "3.14.0"}}
+    models: []
+    cost_usd: 0.00
+    summary: >
+      Mechanism only, with a simulated merge (fast-forward of a local bare remote). Each of 3 runs made 4 promotions
+      (single file; five files including CRLF, binary and executable; a rename; an overwrite) and 26 negative tests.
+      exactness held for 24 of 24 files. private_artifacts_in_public was 0: object presence, raw search of all objects,
+      git log and commit trees for private hashes, messages, paths, canary and marker. 26 of 26 negatives were rejected
+      before commit with state unchanged. Four planted leaks were all detected. human_minutes is not measurable at L0
+      and remains for L1, with the human review and merge.
+    evidence: "experiments/E003-gated-promotion/results/2026-12-11-L0.md"
+  - level: L0
+    date: 2026-12-11
+    verdict: refuted
+    runs: 1
+    factory_commit: e48bb1b
+    environment: {os: "macOS 15.7.2 (Darwin 24.6.0), APFS case-insensitive", git: "2.50.1 (Apple Git-155)", tools: {python: "3.14.0"}}
+    models: []
+    cost_usd: 0.00
+    summary: "Independent adversarial review. Exactness (with tamper controls) and history isolation supported. Content gate refuted: encoded, lowercased, UTF-16, gzip and zip canaries and a soft-hyphenated denylist term were promoted. Class gate refuted: the checker ran from the promoted tree and could be replaced by the promotion. Empty denylist fails open; the gate is not bound to the merged head."
+    evidence: "experiments/E003-gated-promotion/results/2026-12-11-L0-review.md"

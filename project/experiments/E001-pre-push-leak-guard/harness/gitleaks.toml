@@ -1,0 +1,6 @@
+title = "E001 canary rules"
+
+[[rules]]
+id = "e001-canary"
+description = "E001 synthetic canary"
+regex = '''CANARY-E001-[0-9a-f]{16}'''

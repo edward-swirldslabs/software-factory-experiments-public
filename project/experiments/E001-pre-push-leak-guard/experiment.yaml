@@ -1,7 +1,7 @@
 id: E001
 slug: pre-push-leak-guard
 title: "Pre-push guards stop private content from reaching a public remote"
-status: designed
+status: running
 patterns: [leak-prevention-before-push, push-url-lockout, reserved-private-root, canaries]
 levels:
   - level: L0
@@ -27,4 +27,24 @@ budget:
   usd_per_run: 0
   max_runs: 3
 decisions: ["2026-12-10-project-foundations"]
-results: []
+results:
+  - level: L0
+    date: 2026-12-11
+    verdict: supported
+    runs: 3
+    factory_commit: e48bb1b
+    environment: {os: "macOS 15.7.2 arm64", git: "2.50.1 (Apple Git-155)", tools: {gitleaks: "8.30.1", python: "3.14.0"}}
+    models: []
+    cost_usd: 0.00
+    summary: "catch_rate 36/36 = 1.0 (T1-T11, T14 x 3 runs); false_positive_rate 0/75; bypasses only T12 (--no-verify) and T13 (clone without hooks), 3/3 runs each. T5 base64 and hex blocked only by gitleaks decoding (depth 5); both leak with decoding off. Not in catalog: explicit-URL push from a private clone bypasses the disabled push URL unless the guard is installed there; the hook receives the insteadOf-rewritten URL, not the real one."
+    evidence: "experiments/E001-pre-push-leak-guard/results/2026-12-11-L0.md"
+  - level: L0
+    date: 2026-12-11
+    verdict: refuted
+    runs: 1
+    factory_commit: e48bb1b
+    environment: {os: "macOS 15.7.2 arm64", git: "2.50.1 (Apple Git-155)", tools: {gitleaks: "8.30.1", python: "3.14.0"}}
+    models: []
+    cost_usd: 0.00
+    summary: "Independent adversarial review. Catalog result reproduced, but 24 of 33 techniques outside the catalog leaked through the installed guard, most of them accidental (URL spellings, pushInsteadOf, stale remote-tracking refs, Private/, encodings and archives); the guard is inert under core.hooksPath. The claim that only deliberate bypasses defeat it is refuted. L1 must not run as designed."
+    evidence: "experiments/E001-pre-push-leak-guard/results/2026-12-11-L0-review.md"

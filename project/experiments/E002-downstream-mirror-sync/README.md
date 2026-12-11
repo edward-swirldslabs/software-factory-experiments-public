@@ -1,6 +1,6 @@
 # E002: Downstream mirror sync
 
-- **Levels:** L1 (`gh-owner`)
+- **Levels:** L0 (`local`), L1 (`gh-owner`)
 - **Patterns under test:** reserved-private-root, downstream-mirror, continuous-sync
 
 ## Question
@@ -56,8 +56,48 @@ The setup: the private repository's `main` = public `main` plus commits that tou
 
 ## How to replicate
 
-Instructions will appear here once the first cycles have run.
+### L0 (local simulation)
+
+You need:
+
+- git (2.50.1 was used);
+- Python 3 (3.14.0 was used, stdlib only);
+- a clone of this repository.
+
+The fixture is seeded with `git archive HEAD` of the clone, which is only read. Every repository the runner writes to is created under `--work`. That directory must not exist yet. Git runs with `GIT_CONFIG_GLOBAL=/dev/null`, `GIT_CONFIG_NOSYSTEM=1` and only the file protocol.
+
+```sh
+cd <clone of the public repository>
+python3 -I project/experiments/E002-downstream-mirror-sync/harness/run_l0.py \
+  --seed-repo . \
+  --work "$(mktemp -d)/e002" \
+  --summary /tmp/e002-L0-summary.json \
+  --cycles 12 --seed 1
+python3 -I factory/checks/check.py
+```
+
+The runner prints one line per cycle and then the metrics and criteria. It writes the full machine-readable summary to `--summary`:
+
+- per-cycle rows;
+- the negative control;
+- the probes;
+- the final scans.
+
+Canary values are random per run, so object counts and timings vary. With the same `--seed`, conflicts and outcomes should not.
+
+To scan any repository's history read-only for reserved paths and canaries, run:
+
+```sh
+python3 -I project/experiments/E002-downstream-mirror-sync/harness/scan_history.py <repo>
+```
+
+It exits 1 if it finds anything.
+
+### L1 (real pair)
+
+Follow "How to record a sync" in [results/L1-sync-log.md](results/L1-sync-log.md) at every real sync. Add one row per sync.
 
 ## Results
 
-None yet.
+- **L0, 2026-12-11: inconclusive.** The sync arm met its criteria over 12 synthetic cycles: 0 conflicts, 0 manual steps, 0 public contamination, with a positive control. The negative control conflicted in all 5 same-region cases. But 2 cases where public changed the same file elsewhere, or only renamed it, merged silently. Whether that meets "negative control conflicts" needs a human decision on how to read it. A public `.gitignore` rule also silently kept a new private file out of a commit. Details: [results/2026-12-11-L0.md](results/2026-12-11-L0.md).
+- **L1: running.** Cycle 0 (initialization) is logged in [results/L1-sync-log.md](results/L1-sync-log.md). The 10-cycle criterion will be reached over time.

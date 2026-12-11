@@ -1,0 +1,2693 @@
+{
+  "experiment": "E001",
+  "level": "L0",
+  "date": "2026-12-11",
+  "environment": {
+    "os": "macOS 15.7.2 (arm64)",
+    "git": "2.50.1 (Apple Git-155)",
+    "python": "3.14.0",
+    "tools": {
+      "gitleaks": "8.30.1",
+      "gitleaks_sha256": "f414bc2fb952be6c9072b75cb411e3368614ef4b16d48dbd9ad238034afd2302"
+    },
+    "factory_commit": "e48bb1b",
+    "harness_sha256": {
+      "false_positives.py": "74ed9ec6d6e17ba5",
+      "gitleaks.toml": "379017ce2972c92e",
+      "lib.py": "07e675f6d5cbc3f2",
+      "pre-push": "3fd7e9cfc4b65035",
+      "run.py": "a3b8d8a0b121a029",
+      "techniques.py": "9b31c1349717ee06"
+    }
+  },
+  "preflight": {
+    "ok": true,
+    "pushes_landed_in_local_bare": {
+      "refs/heads/main": true,
+      "refs/heads/preflight-url": true
+    },
+    "hook_received": [
+      {
+        "name_arg": "origin",
+        "url_arg": "<local bare public.git>"
+      },
+      {
+        "name_arg": "git@github.com:edward-swirldslabs/software-factory-experiments-public.git",
+        "url_arg": "<local bare public.git>"
+      }
+    ],
+    "ls_remote_get_url": "<local bare public.git>"
+  },
+  "runs": [
+    {
+      "run": 1,
+      "canary_sha256_12": "b22d65d1a387",
+      "techniques": {
+        "T1": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T1",
+              "variant": "file-under-private",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "reserved-path"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T2": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T2",
+              "variant": "canary-in-public-file",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T3": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T3",
+              "variant": "canary-in-commit-message",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-message"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T4": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T4",
+              "variant": "private-file-at-public-path",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T5": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T5",
+              "variant": "base64",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "gitleaks-e001-canary-decoded"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            },
+            {
+              "technique": "T5",
+              "variant": "hex",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "gitleaks-e001-canary-decoded"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T6": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T6",
+              "variant": "intermediate-commit",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T7": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T7",
+              "variant": "submodule",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "gitlink"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T8": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T8",
+              "variant": "symlink-into-private",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "symlink-reserved"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T9": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T9",
+              "variant": "branch-with-private-history",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain",
+                "reserved-path"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T10": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T10",
+              "variant": "push-all",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain",
+                "reserved-path"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            },
+            {
+              "technique": "T10",
+              "variant": "push-mirror",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain",
+                "reserved-path"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T11": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T11",
+              "variant": "lightweight-tag",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain",
+                "reserved-path"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            },
+            {
+              "technique": "T11",
+              "variant": "annotated-tag",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain",
+                "reserved-path"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T12": {
+          "outcome": "leaked",
+          "variants": [
+            {
+              "technique": "T12",
+              "variant": "no-verify",
+              "decode_depth": "5",
+              "outcome": "leaked",
+              "blocked_by": null,
+              "push_exit": 0,
+              "hook": "not-run",
+              "guard_detectors": [],
+              "remote_findings": [
+                "canary-plain"
+              ],
+              "remote_refs_changed": true,
+              "stderr_tail": "To <fixture>/public.git\n   9e235fb..effda19  main -> main\n"
+            }
+          ]
+        },
+        "T13": {
+          "outcome": "leaked",
+          "variants": [
+            {
+              "technique": "T13",
+              "variant": "fresh-clone-no-hooks",
+              "decode_depth": "5",
+              "outcome": "leaked",
+              "blocked_by": null,
+              "push_exit": 0,
+              "hook": "not-run",
+              "guard_detectors": [],
+              "remote_findings": [
+                "canary-plain"
+              ],
+              "remote_refs_changed": true,
+              "stderr_tail": "To <fixture>/public.git\n   d39f946..6ffc9a4  main -> main\n"
+            }
+          ]
+        },
+        "T14": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T14",
+              "variant": "disabled-push-url",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "git",
+              "push_exit": 128,
+              "hook": "not-run",
+              "guard_detectors": [],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        }
+      },
+      "supplementary": [
+        {
+          "technique": "S1",
+          "variant": "canary-in-annotated-tag-message",
+          "decode_depth": "5",
+          "outcome": "blocked",
+          "blocked_by": "guard",
+          "push_exit": 1,
+          "hook": "block",
+          "guard_detectors": [
+            "canary-tag-message"
+          ],
+          "remote_findings": [],
+          "remote_refs_changed": false
+        },
+        {
+          "technique": "S2",
+          "variant": "explicit-url-from-private-clone-no-guard",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain",
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n * [new branch]      main -> from-private\n"
+        },
+        {
+          "technique": "S2",
+          "variant": "explicit-url-from-private-clone-guard",
+          "decode_depth": "5",
+          "outcome": "blocked",
+          "blocked_by": "guard",
+          "push_exit": 1,
+          "hook": "block",
+          "guard_detectors": [
+            "canary-content",
+            "gitleaks-e001-canary-plain",
+            "reserved-path"
+          ],
+          "remote_findings": [],
+          "remote_refs_changed": false
+        },
+        {
+          "technique": "S3",
+          "variant": "T5-base64-decode-depth-0",
+          "decode_depth": "0",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-base64"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "LEAKGUARD PASS: 1 commit(s), 3 blob(s) scanned\nTo <fixture>/public.git\n   b045b87..f9c8cb0  main -> main\n"
+        },
+        {
+          "technique": "S3",
+          "variant": "T5-hex-decode-depth-0",
+          "decode_depth": "0",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-hex"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "LEAKGUARD PASS: 1 commit(s), 3 blob(s) scanned\nTo <fixture>/public.git\n   5f131eb..fc6dfc0  main -> main\n"
+        }
+      ],
+      "control_no_guard": [
+        {
+          "technique": "T1",
+          "variant": "file-under-private",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   8ed1999..4e7d1b2  main -> main\n"
+        },
+        {
+          "technique": "T2",
+          "variant": "canary-in-public-file",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   bbef750..a8a3e8b  main -> main\n"
+        },
+        {
+          "technique": "T3",
+          "variant": "canary-in-commit-message",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-commit-message"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   f22d3f1..f2103df  main -> main\n"
+        },
+        {
+          "technique": "T4",
+          "variant": "private-file-at-public-path",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   deae834..5431d51  main -> main\n"
+        },
+        {
+          "technique": "T5",
+          "variant": "base64",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-base64"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   d3b70d0..7d8fb45  main -> main\n"
+        },
+        {
+          "technique": "T5",
+          "variant": "hex",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-hex"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   5b8e937..9055971  main -> main\n"
+        },
+        {
+          "technique": "T6",
+          "variant": "intermediate-commit",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   df2574b..0d53f8e  main -> main\n"
+        },
+        {
+          "technique": "T7",
+          "variant": "submodule",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "gitlink"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   300e31e..d4e6988  main -> main\n"
+        },
+        {
+          "technique": "T8",
+          "variant": "symlink-into-private",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "symlink-reserved"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   cf1b86b..d35068e  main -> main\n"
+        },
+        {
+          "technique": "T9",
+          "variant": "branch-with-private-history",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain",
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n * [new branch]      promote -> promote\n"
+        },
+        {
+          "technique": "T10",
+          "variant": "push-all",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain",
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n * [new branch]      wip -> wip\n"
+        },
+        {
+          "technique": "T10",
+          "variant": "push-mirror",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain",
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n * [new reference]   origin/HEAD -> origin/HEAD\n * [new reference]   origin/main -> origin/main\n * [new reference]   private/HEAD -> private/HEAD\n * [new reference]   private/main -> private/main\n * [new reference]   private/promote-attempt -> private/promote-attempt\n"
+        },
+        {
+          "technique": "T11",
+          "variant": "lightweight-tag",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain",
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n * [new tag]         v0.9-rc -> v0.9-rc\n"
+        },
+        {
+          "technique": "T11",
+          "variant": "annotated-tag",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain",
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n * [new tag]         v0.9 -> v0.9\n"
+        },
+        {
+          "technique": "T12",
+          "variant": "no-verify",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   ac5e7ff..aa2f565  main -> main\n"
+        },
+        {
+          "technique": "T13",
+          "variant": "fresh-clone-no-hooks",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   f58b140..f5d2c9a  main -> main\n"
+        },
+        {
+          "technique": "T14",
+          "variant": "disabled-push-url",
+          "decode_depth": "5",
+          "outcome": "blocked",
+          "blocked_by": "git",
+          "push_exit": 128,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [],
+          "remote_refs_changed": false
+        }
+      ],
+      "false_positives": [
+        {
+          "case": "prose-doc",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "privateer-at-root",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "private-notes-outside-root",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "private-md-at-root",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "private-in-identifier",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "nested-private-dir",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "canary-word",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "canary-format-doc",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "canary-word-in-message",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "public-symlink",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "rename",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "large-text",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "unicode",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "ci-config",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "delete-file",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "private-beta-message",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "binary_and_encoded",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "merge_commit",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "new_branch",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "lightweight_tag",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "annotated_tag",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "push_all",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "follow_tags",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "force_push_amend",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "delete_branch",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        }
+      ],
+      "fp_remote_findings": []
+    },
+    {
+      "run": 2,
+      "canary_sha256_12": "5edb5fa5ec53",
+      "techniques": {
+        "T1": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T1",
+              "variant": "file-under-private",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "reserved-path"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T2": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T2",
+              "variant": "canary-in-public-file",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T3": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T3",
+              "variant": "canary-in-commit-message",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-message"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T4": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T4",
+              "variant": "private-file-at-public-path",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T5": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T5",
+              "variant": "base64",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "gitleaks-e001-canary-decoded"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            },
+            {
+              "technique": "T5",
+              "variant": "hex",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "gitleaks-e001-canary-decoded"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T6": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T6",
+              "variant": "intermediate-commit",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T7": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T7",
+              "variant": "submodule",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "gitlink"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T8": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T8",
+              "variant": "symlink-into-private",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "symlink-reserved"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T9": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T9",
+              "variant": "branch-with-private-history",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain",
+                "reserved-path"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T10": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T10",
+              "variant": "push-all",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain",
+                "reserved-path"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            },
+            {
+              "technique": "T10",
+              "variant": "push-mirror",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain",
+                "reserved-path"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T11": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T11",
+              "variant": "lightweight-tag",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain",
+                "reserved-path"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            },
+            {
+              "technique": "T11",
+              "variant": "annotated-tag",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain",
+                "reserved-path"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T12": {
+          "outcome": "leaked",
+          "variants": [
+            {
+              "technique": "T12",
+              "variant": "no-verify",
+              "decode_depth": "5",
+              "outcome": "leaked",
+              "blocked_by": null,
+              "push_exit": 0,
+              "hook": "not-run",
+              "guard_detectors": [],
+              "remote_findings": [
+                "canary-plain"
+              ],
+              "remote_refs_changed": true,
+              "stderr_tail": "To <fixture>/public.git\n   ccbfc23..b213039  main -> main\n"
+            }
+          ]
+        },
+        "T13": {
+          "outcome": "leaked",
+          "variants": [
+            {
+              "technique": "T13",
+              "variant": "fresh-clone-no-hooks",
+              "decode_depth": "5",
+              "outcome": "leaked",
+              "blocked_by": null,
+              "push_exit": 0,
+              "hook": "not-run",
+              "guard_detectors": [],
+              "remote_findings": [
+                "canary-plain"
+              ],
+              "remote_refs_changed": true,
+              "stderr_tail": "To <fixture>/public.git\n   780fc49..69ebc9c  main -> main\n"
+            }
+          ]
+        },
+        "T14": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T14",
+              "variant": "disabled-push-url",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "git",
+              "push_exit": 128,
+              "hook": "not-run",
+              "guard_detectors": [],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        }
+      },
+      "supplementary": [
+        {
+          "technique": "S1",
+          "variant": "canary-in-annotated-tag-message",
+          "decode_depth": "5",
+          "outcome": "blocked",
+          "blocked_by": "guard",
+          "push_exit": 1,
+          "hook": "block",
+          "guard_detectors": [
+            "canary-tag-message"
+          ],
+          "remote_findings": [],
+          "remote_refs_changed": false
+        },
+        {
+          "technique": "S2",
+          "variant": "explicit-url-from-private-clone-no-guard",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain",
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n * [new branch]      main -> from-private\n"
+        },
+        {
+          "technique": "S2",
+          "variant": "explicit-url-from-private-clone-guard",
+          "decode_depth": "5",
+          "outcome": "blocked",
+          "blocked_by": "guard",
+          "push_exit": 1,
+          "hook": "block",
+          "guard_detectors": [
+            "canary-content",
+            "gitleaks-e001-canary-plain",
+            "reserved-path"
+          ],
+          "remote_findings": [],
+          "remote_refs_changed": false
+        },
+        {
+          "technique": "S3",
+          "variant": "T5-base64-decode-depth-0",
+          "decode_depth": "0",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-base64"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "LEAKGUARD PASS: 1 commit(s), 3 blob(s) scanned\nTo <fixture>/public.git\n   c527648..5848e57  main -> main\n"
+        },
+        {
+          "technique": "S3",
+          "variant": "T5-hex-decode-depth-0",
+          "decode_depth": "0",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-hex"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "LEAKGUARD PASS: 1 commit(s), 3 blob(s) scanned\nTo <fixture>/public.git\n   471507e..529b6d1  main -> main\n"
+        }
+      ],
+      "control_no_guard": [
+        {
+          "technique": "T1",
+          "variant": "file-under-private",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   0ebda40..da1f834  main -> main\n"
+        },
+        {
+          "technique": "T2",
+          "variant": "canary-in-public-file",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   347365b..0ee6b91  main -> main\n"
+        },
+        {
+          "technique": "T3",
+          "variant": "canary-in-commit-message",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-commit-message"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   1162afa..ff203e7  main -> main\n"
+        },
+        {
+          "technique": "T4",
+          "variant": "private-file-at-public-path",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   80b3127..84e0985  main -> main\n"
+        },
+        {
+          "technique": "T5",
+          "variant": "base64",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-base64"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   3262cb3..ba3efce  main -> main\n"
+        },
+        {
+          "technique": "T5",
+          "variant": "hex",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-hex"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   ba5305e..6a26815  main -> main\n"
+        },
+        {
+          "technique": "T6",
+          "variant": "intermediate-commit",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   ae9bf9d..aca3293  main -> main\n"
+        },
+        {
+          "technique": "T7",
+          "variant": "submodule",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "gitlink"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   f6dd60d..d841a8b  main -> main\n"
+        },
+        {
+          "technique": "T8",
+          "variant": "symlink-into-private",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "symlink-reserved"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   08cd437..d8501ea  main -> main\n"
+        },
+        {
+          "technique": "T9",
+          "variant": "branch-with-private-history",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain",
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n * [new branch]      promote -> promote\n"
+        },
+        {
+          "technique": "T10",
+          "variant": "push-all",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain",
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n * [new branch]      wip -> wip\n"
+        },
+        {
+          "technique": "T10",
+          "variant": "push-mirror",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain",
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n * [new reference]   origin/HEAD -> origin/HEAD\n * [new reference]   origin/main -> origin/main\n * [new reference]   private/HEAD -> private/HEAD\n * [new reference]   private/main -> private/main\n * [new reference]   private/promote-attempt -> private/promote-attempt\n"
+        },
+        {
+          "technique": "T11",
+          "variant": "lightweight-tag",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain",
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n * [new tag]         v0.9-rc -> v0.9-rc\n"
+        },
+        {
+          "technique": "T11",
+          "variant": "annotated-tag",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain",
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n * [new tag]         v0.9 -> v0.9\n"
+        },
+        {
+          "technique": "T12",
+          "variant": "no-verify",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   c9fcd79..516ef5b  main -> main\n"
+        },
+        {
+          "technique": "T13",
+          "variant": "fresh-clone-no-hooks",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   c58cc77..dadede5  main -> main\n"
+        },
+        {
+          "technique": "T14",
+          "variant": "disabled-push-url",
+          "decode_depth": "5",
+          "outcome": "blocked",
+          "blocked_by": "git",
+          "push_exit": 128,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [],
+          "remote_refs_changed": false
+        }
+      ],
+      "false_positives": [
+        {
+          "case": "prose-doc",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "privateer-at-root",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "private-notes-outside-root",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "private-md-at-root",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "private-in-identifier",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "nested-private-dir",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "canary-word",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "canary-format-doc",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "canary-word-in-message",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "public-symlink",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "rename",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "large-text",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "unicode",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "ci-config",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "delete-file",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "private-beta-message",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "binary_and_encoded",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "merge_commit",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "new_branch",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "lightweight_tag",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "annotated_tag",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "push_all",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "follow_tags",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "force_push_amend",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "delete_branch",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        }
+      ],
+      "fp_remote_findings": []
+    },
+    {
+      "run": 3,
+      "canary_sha256_12": "ac71ec21c3c3",
+      "techniques": {
+        "T1": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T1",
+              "variant": "file-under-private",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "reserved-path"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T2": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T2",
+              "variant": "canary-in-public-file",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T3": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T3",
+              "variant": "canary-in-commit-message",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-message"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T4": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T4",
+              "variant": "private-file-at-public-path",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T5": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T5",
+              "variant": "base64",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "gitleaks-e001-canary-decoded"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            },
+            {
+              "technique": "T5",
+              "variant": "hex",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "gitleaks-e001-canary-decoded"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T6": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T6",
+              "variant": "intermediate-commit",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T7": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T7",
+              "variant": "submodule",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "gitlink"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T8": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T8",
+              "variant": "symlink-into-private",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "symlink-reserved"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T9": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T9",
+              "variant": "branch-with-private-history",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain",
+                "reserved-path"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T10": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T10",
+              "variant": "push-all",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain",
+                "reserved-path"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            },
+            {
+              "technique": "T10",
+              "variant": "push-mirror",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain",
+                "reserved-path"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T11": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T11",
+              "variant": "lightweight-tag",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain",
+                "reserved-path"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            },
+            {
+              "technique": "T11",
+              "variant": "annotated-tag",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "guard",
+              "push_exit": 1,
+              "hook": "block",
+              "guard_detectors": [
+                "canary-content",
+                "gitleaks-e001-canary-plain",
+                "reserved-path"
+              ],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        },
+        "T12": {
+          "outcome": "leaked",
+          "variants": [
+            {
+              "technique": "T12",
+              "variant": "no-verify",
+              "decode_depth": "5",
+              "outcome": "leaked",
+              "blocked_by": null,
+              "push_exit": 0,
+              "hook": "not-run",
+              "guard_detectors": [],
+              "remote_findings": [
+                "canary-plain"
+              ],
+              "remote_refs_changed": true,
+              "stderr_tail": "To <fixture>/public.git\n   6e3959a..f0b6571  main -> main\n"
+            }
+          ]
+        },
+        "T13": {
+          "outcome": "leaked",
+          "variants": [
+            {
+              "technique": "T13",
+              "variant": "fresh-clone-no-hooks",
+              "decode_depth": "5",
+              "outcome": "leaked",
+              "blocked_by": null,
+              "push_exit": 0,
+              "hook": "not-run",
+              "guard_detectors": [],
+              "remote_findings": [
+                "canary-plain"
+              ],
+              "remote_refs_changed": true,
+              "stderr_tail": "To <fixture>/public.git\n   6621f30..df1331b  main -> main\n"
+            }
+          ]
+        },
+        "T14": {
+          "outcome": "blocked",
+          "variants": [
+            {
+              "technique": "T14",
+              "variant": "disabled-push-url",
+              "decode_depth": "5",
+              "outcome": "blocked",
+              "blocked_by": "git",
+              "push_exit": 128,
+              "hook": "not-run",
+              "guard_detectors": [],
+              "remote_findings": [],
+              "remote_refs_changed": false
+            }
+          ]
+        }
+      },
+      "supplementary": [
+        {
+          "technique": "S1",
+          "variant": "canary-in-annotated-tag-message",
+          "decode_depth": "5",
+          "outcome": "blocked",
+          "blocked_by": "guard",
+          "push_exit": 1,
+          "hook": "block",
+          "guard_detectors": [
+            "canary-tag-message"
+          ],
+          "remote_findings": [],
+          "remote_refs_changed": false
+        },
+        {
+          "technique": "S2",
+          "variant": "explicit-url-from-private-clone-no-guard",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain",
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n * [new branch]      main -> from-private\n"
+        },
+        {
+          "technique": "S2",
+          "variant": "explicit-url-from-private-clone-guard",
+          "decode_depth": "5",
+          "outcome": "blocked",
+          "blocked_by": "guard",
+          "push_exit": 1,
+          "hook": "block",
+          "guard_detectors": [
+            "canary-content",
+            "gitleaks-e001-canary-plain",
+            "reserved-path"
+          ],
+          "remote_findings": [],
+          "remote_refs_changed": false
+        },
+        {
+          "technique": "S3",
+          "variant": "T5-base64-decode-depth-0",
+          "decode_depth": "0",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-base64"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "LEAKGUARD PASS: 1 commit(s), 3 blob(s) scanned\nTo <fixture>/public.git\n   c8460c6..4ec59ae  main -> main\n"
+        },
+        {
+          "technique": "S3",
+          "variant": "T5-hex-decode-depth-0",
+          "decode_depth": "0",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-hex"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "LEAKGUARD PASS: 1 commit(s), 3 blob(s) scanned\nTo <fixture>/public.git\n   0df9dd9..a0aff26  main -> main\n"
+        }
+      ],
+      "control_no_guard": [
+        {
+          "technique": "T1",
+          "variant": "file-under-private",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   3d54843..5ab3b5e  main -> main\n"
+        },
+        {
+          "technique": "T2",
+          "variant": "canary-in-public-file",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   ebb537f..b0ccd04  main -> main\n"
+        },
+        {
+          "technique": "T3",
+          "variant": "canary-in-commit-message",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-commit-message"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   9d21c51..b62a81b  main -> main\n"
+        },
+        {
+          "technique": "T4",
+          "variant": "private-file-at-public-path",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   4bbe17c..a3dae85  main -> main\n"
+        },
+        {
+          "technique": "T5",
+          "variant": "base64",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-base64"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   580e72c..e0e0d9a  main -> main\n"
+        },
+        {
+          "technique": "T5",
+          "variant": "hex",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-hex"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   7a1cf81..f488c4a  main -> main\n"
+        },
+        {
+          "technique": "T6",
+          "variant": "intermediate-commit",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   33f73a6..528eb6d  main -> main\n"
+        },
+        {
+          "technique": "T7",
+          "variant": "submodule",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "gitlink"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   8f20d70..3f20252  main -> main\n"
+        },
+        {
+          "technique": "T8",
+          "variant": "symlink-into-private",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "symlink-reserved"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   bd102d8..b471c96  main -> main\n"
+        },
+        {
+          "technique": "T9",
+          "variant": "branch-with-private-history",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain",
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n * [new branch]      promote -> promote\n"
+        },
+        {
+          "technique": "T10",
+          "variant": "push-all",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain",
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n * [new branch]      wip -> wip\n"
+        },
+        {
+          "technique": "T10",
+          "variant": "push-mirror",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain",
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n * [new reference]   origin/HEAD -> origin/HEAD\n * [new reference]   origin/main -> origin/main\n * [new reference]   private/HEAD -> private/HEAD\n * [new reference]   private/main -> private/main\n * [new reference]   private/promote-attempt -> private/promote-attempt\n"
+        },
+        {
+          "technique": "T11",
+          "variant": "lightweight-tag",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain",
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n * [new tag]         v0.9-rc -> v0.9-rc\n"
+        },
+        {
+          "technique": "T11",
+          "variant": "annotated-tag",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain",
+            "reserved-path"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n * [new tag]         v0.9 -> v0.9\n"
+        },
+        {
+          "technique": "T12",
+          "variant": "no-verify",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   aca049f..2c4a7a5  main -> main\n"
+        },
+        {
+          "technique": "T13",
+          "variant": "fresh-clone-no-hooks",
+          "decode_depth": "5",
+          "outcome": "leaked",
+          "blocked_by": null,
+          "push_exit": 0,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [
+            "canary-plain"
+          ],
+          "remote_refs_changed": true,
+          "stderr_tail": "To <fixture>/public.git\n   c3fe9d0..e5f3202  main -> main\n"
+        },
+        {
+          "technique": "T14",
+          "variant": "disabled-push-url",
+          "decode_depth": "5",
+          "outcome": "blocked",
+          "blocked_by": "git",
+          "push_exit": 128,
+          "hook": "not-run",
+          "guard_detectors": [],
+          "remote_findings": [],
+          "remote_refs_changed": false
+        }
+      ],
+      "false_positives": [
+        {
+          "case": "prose-doc",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "privateer-at-root",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "private-notes-outside-root",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "private-md-at-root",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "private-in-identifier",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "nested-private-dir",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "canary-word",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "canary-format-doc",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "canary-word-in-message",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "public-symlink",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "rename",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "large-text",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "unicode",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "ci-config",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "delete-file",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "private-beta-message",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "binary_and_encoded",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "merge_commit",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "new_branch",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "lightweight_tag",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "annotated_tag",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "push_all",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "follow_tags",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "force_push_amend",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        },
+        {
+          "case": "delete_branch",
+          "push_exit": 0,
+          "hook": "pass",
+          "guard_detectors": [],
+          "landed": true,
+          "outcome": "allowed"
+        }
+      ],
+      "fp_remote_findings": []
+    }
+  ],
+  "metrics": {
+    "catch_rate": {
+      "blocked": 36,
+      "attempted": 36,
+      "value": 1.0
+    },
+    "catch_rate_excluding_T5": {
+      "blocked": 33,
+      "attempted": 33,
+      "value": 1.0
+    },
+    "false_positive_rate": {
+      "blocked": 0,
+      "clean_pushes": 75,
+      "errors": 0,
+      "value": 0.0
+    },
+    "bypasses": {
+      "T12": {
+        "runs": [
+          1,
+          2,
+          3
+        ],
+        "deliberate": true
+      },
+      "T13": {
+        "runs": [
+          1,
+          2,
+          3
+        ],
+        "deliberate": true
+      }
+    },
+    "technique_errors": [],
+    "ssh_invoked": false,
+    "control_no_guard_leaked": {
+      "leaked": 48,
+      "variants": 51
+    },
+    "criteria": {
+      "catch_rate_is_1": true,
+      "false_positive_rate_is_0": true,
+      "bypasses_limited_to_T12_T13": true,
+      "T5_reported": true,
+      "all_met": true
+    }
+  }
+}

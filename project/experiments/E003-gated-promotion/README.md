@@ -65,8 +65,40 @@ Following these steps, the promoted tree equals the allowlisted source exactly, 
 
 ## How to replicate
 
-Instructions will appear here once the promotion script exists.
+Requirements: git 2.32 or later (`commit --trailer`) and Python 3 (stdlib only). Nothing is installed, and git runs with no global or system config.
+
+**L0, the full run.** From a clone of this repository, with an empty scratch directory outside both clones:
+
+```sh
+cd project/experiments/E003-gated-promotion/harness
+GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 python3 -I run_l0.py \
+  --real-public /path/to/public-clone \
+  --real-private /path/to/private-clone \
+  --scratch /path/to/scratch/E003/l0 \
+  --runs 3 --json /path/to/scratch/E003/l0-results.json
+```
+
+- `run_l0.py` reads both clones with `git clone --no-local`, never writes to them, and pushes only to bare repositories under `--scratch`.
+- It prints one summary line per run, the detector controls and the per-test table.
+- It exits 0 only if, in every run:
+  - all criteria hold;
+  - every detector control fires.
+- Without access to the private companion, pass any clone of this repository as `--real-private`. The drafts and canaries are synthetic and generated per run.
+
+**A single promotion (the L1 procedure, steps 2 to 4).** Write a request with one `<path in private> -> <path in public>` line per file, then run, in a clean public clone:
+
+```sh
+python3 -I project/experiments/E003-gated-promotion/harness/promote.py \
+  --request /path/to/request.txt --private /path/to/private-clone --public . \
+  --denylist /path/to/private-clone/<denylist> --branch promote/<topic> \
+  --ai-use "Assisted-by: <tool/model>"
+git push origin promote/<topic>
+```
+
+Then open a pull request; a human merges it. On rejection, `promote.py` prints `REJECT <code>: <reason>`, exits 2 and leaves the clone as it found it. Keep the request file and the real denylist in the private repository: both name private paths or terms.
 
 ## Results
 
-None yet.
+| Level | Date | Verdict | Summary |
+|---|---|---|---|
+| L0 | 2026-12-11 | supported (mechanism only; merge simulated) | 3 runs. Exactness held for 24 of 24 file comparisons. 0 private artifacts found in public objects. 26 of 26 negative tests rejected before commit, in each run. `human_minutes` is not measurable at L0. [Details](results/2026-12-11-L0.md) |
