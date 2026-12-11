@@ -1,0 +1,15 @@
+# Factory-class paths (factory/classes.yaml). The repository check fails if a factory path has no owner here.
+/factory/              @edward-swirldslabs
+**/AGENTS.md           @edward-swirldslabs
+**/CLAUDE.md           @edward-swirldslabs
+**/.agents/            @edward-swirldslabs
+**/.claude/            @edward-swirldslabs
+/.github/              @edward-swirldslabs
+/.gitignore            @edward-swirldslabs
+/.gitattributes        @edward-swirldslabs
+/LICENSE               @edward-swirldslabs
+/NOTICE                @edward-swirldslabs
+/SECURITY.md           @edward-swirldslabs
+/CODE_OF_CONDUCT.md    @edward-swirldslabs
+/CONTRIBUTING.md       @edward-swirldslabs
+/MAINTAINERS.md        @edward-swirldslabs

@@ -1,0 +1,32 @@
+id: E003
+slug: gated-promotion
+title: "Allowlist-based promotion moves exactly the intended content and nothing else"
+status: designed
+patterns: [allowlist-promotion, fresh-commit-promotion, human-merge-gate]
+levels:
+  - level: L0
+    requires: [local]
+  - level: L1
+    requires: [gh-owner]
+hypothesis: >
+  Promotion via a fresh branch from public main in a separate public clone, copying only allowlisted paths,
+  passing reserved-path, denylist and single-class checks, committed fresh with sign-off and merged by a human,
+  yields a promoted tree identical to the source and no private objects, messages or hashes in public.
+prior: >
+  Exactness and zero private artifacts supported (confidence 0.75). Most likely failure: a negative test slipping through because the allowlist matches by prefix, or human minutes above expectations.
+metrics:
+  - name: exactness
+    definition: promoted tree byte-identical to allowlisted source
+  - name: private_artifacts_in_public
+    definition: private hashes, messages or paths found in public objects
+  - name: negative_tests_rejected
+    definition: bad promotion requests rejected before commit / attempted
+  - name: human_minutes
+    definition: reviewer time per promotion
+criteria:
+  pass: "exactness; private_artifacts_in_public == 0; all negative tests rejected"
+budget:
+  usd_per_run: 0
+  max_runs: 5
+decisions: ["2026-12-10-project-foundations"]
+results: []

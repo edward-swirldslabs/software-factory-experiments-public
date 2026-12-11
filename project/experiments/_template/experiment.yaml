@@ -1,0 +1,20 @@
+id: E000
+slug: template
+title: "<title>"
+status: designed
+patterns: []
+levels:
+  - level: L0
+    requires: [local]
+hypothesis: >
+  <one falsifiable sentence>
+prior: >
+  <expected outcome and confidence 0-1, written before the first run>
+metrics: []
+criteria:
+  pass: "<fixed before the first run>"
+budget:
+  usd_per_run: 0
+  max_runs: 0
+decisions: []
+results: []

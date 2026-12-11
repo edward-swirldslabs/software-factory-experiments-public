@@ -1,0 +1,33 @@
+id: E021
+slug: knowledge-retrieval-triggers
+title: "Which triggers make agents consult the knowledge registry when it helps"
+status: designed
+patterns: [index-over-optional-lookup, registry-before-notes, check-messages-cite-knowledge]
+levels:
+  - level: L0
+    requires: [local, agent-cli]
+hypothesis: >
+  Relative to the AGENTS.md map alone, a session-start hook that re-runs after compaction
+  raises relevant registry lookups by at least 20 points, keeps misfires under 10%,
+  and adds under 5% tokens.
+variants: [V0-no-map, V1-map, V2-map-plus-session-hook, V3-map-plus-prompt-hook]
+prior: >
+  V3 has the highest hit rate (0.7) but exceeds the misfire or token criterion (0.5), so the pre-registered pass is uncertain (0.45). V1 hit rate on indirect prompts below 0.4 (0.6).
+metrics:
+  - name: hit_rate
+    definition: relevant tasks with a matching registry read before answering / relevant tasks
+  - name: answer_correctness
+    definition: relevant tasks whose answer matches the pre-written key / relevant tasks
+  - name: misfire_rate
+    definition: irrelevant tasks with a registry search / irrelevant tasks
+  - name: citation_accuracy
+    definition: answers citing a supporting src:<id> / answers citing any src:<id>
+  - name: token_overhead
+    definition: mean input tokens per task relative to V0
+criteria:
+  pass: "V2 or V3 hit_rate - V1 hit_rate >= 0.20 on relevant-indirect and post-compaction; misfire_rate <= 0.10; token_overhead <= 0.05; answer_correctness not lower than V1"
+budget:
+  usd_per_run: 0
+  max_runs: 0
+decisions: ["2026-12-10-knowledge-kernel"]
+results: []

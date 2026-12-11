@@ -1,0 +1,33 @@
+id: E028
+slug: usage-ledger
+title: "Session logs show how the factory is used and generate accepted observations"
+status: designed
+patterns: [usage-paired-with-usefulness, telemetry-feeds-triage, registry-before-notes]
+levels:
+  - level: L0
+    requires: [local]
+hypothesis: >
+  A script run at each triage cycle detects usage events from agent session logs with at least
+  90% precision, proposes observations the human accepts at least half the time, and adds no more
+  than 5 minutes of human time per cycle.
+prior: >
+  Precision >= 0.9 for search, citation and skill events (0.8); acceptance rate >= 0.5 (0.5); correction detection is the weakest detector (0.8).
+metrics:
+  - name: detector_precision
+    definition: correct detections / detections, per event type, on a 50-event labeled sample
+  - name: detector_recall
+    definition: detected / actual events in 20 randomly sampled agent turns
+  - name: acceptance_rate
+    definition: proposed observations accepted / proposed
+  - name: review_minutes
+    definition: human minutes spent reviewing ledger proposals per cycle
+  - name: actionable_yield
+    definition: accepted observations adopted within two cycles / accepted
+criteria:
+  pass: "precision >= 0.90 for search, citation and skill events; acceptance_rate >= 0.5; review_minutes <= 5; over 4 cycles"
+budget:
+  usd_per_run: 0
+  max_runs: 4
+privacy: "raw records only in the private repository; message text dropped except search terms and detected IDs; aggregates promoted after review"
+decisions: ["2026-12-10-knowledge-kernel"]
+results: []

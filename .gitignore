@@ -1,0 +1,18 @@
+# Local agent configuration that must never be committed
+CLAUDE.local.md
+.claude/settings.local.json
+AGENTS.override.md
+
+# Experiment scratch output. Raw runs are committed only in the private repo (under private/),
+# so do not ignore a generic `runs/` here — the private repo inherits this file.
+**/.scratch/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# NOTE: `private/` is deliberately NOT listed here. The private companion repo inherits
+# this file and must be able to commit `private/`. Keeping `private/` out of this repo
+# is enforced by the PR-class check and the pre-push guard instead. See
+# project/publication-policy.md.

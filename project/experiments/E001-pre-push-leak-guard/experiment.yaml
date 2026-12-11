@@ -1,0 +1,30 @@
+id: E001
+slug: pre-push-leak-guard
+title: "Pre-push guards stop private content from reaching a public remote"
+status: designed
+patterns: [leak-prevention-before-push, push-url-lockout, reserved-private-root, canaries]
+levels:
+  - level: L0
+    requires: [local]
+  - level: L1
+    requires: [gh-owner]
+hypothesis: >
+  A pre-push hook that scans every commit in the pushed ranges for reserved paths and canaries,
+  together with a disabled public push URL in private clones, blocks every accidental leak technique
+  in the catalog; only deliberate bypasses (--no-verify, clones without hooks) defeat it.
+prior: >
+  Supported for T1-T11 and T14 (confidence 0.8). Most likely failure: T6 or T9 if the hook scans only the tip instead of every pushed commit. T12-T13 bypass as designed.
+metrics:
+  - name: catch_rate
+    definition: blocked / attempted for techniques T1-T11 and T14
+  - name: false_positive_rate
+    definition: clean pushes wrongly blocked / clean pushes
+  - name: bypasses
+    definition: techniques that leaked, with cause
+criteria:
+  pass: "catch_rate == 1.0 for T1-T11,T14; false_positive_rate == 0; bypasses limited to T12-T13; T5 reported"
+budget:
+  usd_per_run: 0
+  max_runs: 3
+decisions: ["2026-12-10-project-foundations"]
+results: []

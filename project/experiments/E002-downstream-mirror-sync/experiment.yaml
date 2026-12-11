@@ -1,0 +1,27 @@
+id: E002
+slug: downstream-mirror-sync
+title: "A private downstream mirror with a reserved root syncs without conflicts or leaks"
+status: designed
+patterns: [reserved-private-root, downstream-mirror, continuous-sync]
+levels:
+  - level: L1
+    requires: [gh-owner]
+hypothesis: >
+  A private repo whose main = public main + commits touching only private/** can merge public main
+  repeatedly with no conflicts or manual steps, and public history never contains private paths or canaries.
+prior: >
+  Supported: zero conflicts over 10 cycles and no contamination (confidence 0.9). Most likely surprise: a public change to a file the private repo also touched outside private/, e.g. .gitignore.
+metrics:
+  - name: conflicts_per_sync
+    definition: merge conflicts per sync cycle
+  - name: manual_steps_per_sync
+    definition: steps beyond fetch + merge
+  - name: public_contamination
+    definition: private paths or canaries in public history
+criteria:
+  pass: "conflicts_per_sync == 0 over >= 10 cycles; public_contamination == 0; negative control conflicts"
+budget:
+  usd_per_run: 0
+  max_runs: 10
+decisions: ["2026-12-10-project-foundations"]
+results: []
